@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Managerial Playground</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #FF6B35;
+            --secondary-color: #FF8E53;
+            --accent-color: #FFD166;
+            --success-color: #06D6A0;
+            --warning-color: #FFD166;
+            --danger-color: #EF476F;
+            --light-color: #FFF8F0;
+            --dark-color: #2D3142;
+            --gray-color: #8D99AE;
+            --card-bg: #FFFFFF;
+            --body-bg: #FFF8F0;
+            --shadow: 0 8px 25px rgba(255, 107, 53, 0.15);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--body-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-radius: 0 0 40px 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -80px;
+            right: -80px;
+        }
+
+        .header-decoration:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 30px;
+            left: -50px;
+        }
+
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 50px;
+            padding: 6px;
+            width: fit-content;
+            margin: 0 auto 2.5rem;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--accent-color);
+        }
+
+        .tab {
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-color);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .dimension-card, .move-card {
+            position: relative;
+        }
+
+        .dimension-header, .move-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .dimension-title, .move-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF5520;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: var(--dark-color);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+
+        .metric-item, .activity-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px;
+            background: var(--light-color);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .metric-info, .activity-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .metric-name, .activity-name {
+            font-weight: 600;
+        }
+
+        .metric-value, .activity-duration {
+            font-size: 0.95rem;
+            color: var(--gray-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #FFD1B7;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--light-color);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.3);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slider-value {
+            font-weight: 600;
+            min-width: 50px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .slider {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: #FFD1B7;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .chart-card {
+            padding: 1.8rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            border-radius: 6px;
+            background: #FFD1B7;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 6px;
+            transition: width 1s ease;
+        }
+
+        .gantt-chart {
+            margin-top: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .gantt-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .gantt-label {
+            min-width: 160px;
+            font-weight: 600;
+        }
+
+        .gantt-bar-container {
+            flex: 1;
+            height: 30px;
+            background: #FFD1B7;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gantt-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 8px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background: var(--accent-color);
+            color: var(--dark-color);
+        }
+
+        .move-analysis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.4rem;
+            margin-top: 1.5rem;
+        }
+
+        .analysis-item {
+            text-align: center;
+            padding: 1.4rem;
+            border-radius: 12px;
+            background: var(--light-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .analysis-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 10px 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .analysis-label {
+            font-size: 1rem;
+            color: var(--gray-color);
+            font-weight: 600;
+        }
+
+        .comparison-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--light-color);
+            border-radius: var(--radius);
+            border: 2px dashed var(--primary-color);
+        }
+
+        .comparison-container h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+
+        .comparison-textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            color: var(--gray-color);
+            border-top: 2px solid var(--accent-color);
+            background: var(--light-color);
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            padding: 16px 20px;
+            border-radius: var(--radius);
+            background: var(--success-color);
+            color: white;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1000;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .category-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .category-input-container input {
+            flex: 1;
+        }
+
+        .categories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+                width: 100%;
+                border-radius: 20px;
+            }
+            
+            .tab {
+                border-radius: 12px;
+                margin-bottom: 5px;
+                text-align: center;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .move-analysis {
+                grid-template-columns: 1fr;
+            }
+            
+            .dimension-header, .move-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(45, 49, 66, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.4s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        .modal h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+        
+        .mt-3 {
+            margin-top: 1rem;
+        }
+        
+        .ml-2 {
+            margin-left: 0.5rem;
+        }
+        
+        .text-muted {
+            color: var(--gray-color);
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-decoration"></div>
+        <div class="header-decoration"></div>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-chart-network"></i>
+            </div>
+            <h1>Managerial Playground</h1>
+            <p class="subtitle">Il tuo spazio creativo per sviluppare capacità manageriali e analizzare mosse strategiche</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-target="dimensions">Dimensioni Manageriali</div>
+            <div class="tab" data-target="moves">Studio di Mosse</div>
+            <div class="tab" data-target="progress">Progressi</div>
+        </div>
+
+        <section id="dimensions" class="section active">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Dimensioni di Miglioramento</h2>
+            
+            <div class="card">
+                <p>Aggiungi dimensioni manageriali che desideri migliorare, definisci metriche specifiche e monitora i tuoi progressi nel tempo.</p>
+                <button id="add-dimension-btn" class="btn btn-primary mt-3"><i class="fas fa-plus-circle"></i> Aggiungi Nuova Dimensione</button>
+            </div>
+
+            <div id="dimensions-container">
+                <!-- Le dimensioni verranno aggiunte qui dinamicamente -->
+            </div>
+        </section>
+
+        <section id="moves" class="section">
+            <h2 class="section-title"><i class="fas fa-chess-board"></i> Studio di Mosse Manageriali</h2>
+            
+            <div class="card">
+                <p>Analizza le tue mosse manageriali, crea le tue categorie personalizzate, valuta potenza ed efficacia, e pianifica le attività con un diagramma di Gantt.</p>
+                <button id="add-move-btn" class="btn btn-primary mt-3"><i class="fas fa-plus-circle"></i> Aggiungi Nuova Mossa</button>
+            </div>
+
+            <div id="moves-container">
+                <!-- Le mosse verranno aggiunte qui dinamicamente -->
+            </div>
+        </section>
+
+        <section id="progress" class="section">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> Progressi e Statistiche</h2>
+            
+            <div class="charts-container">
+                <div class="card chart-card">
+                    <h3>Progresso Dimensioni Manageriali</h3>
+                    <canvas id="dimensions-chart"></canvas>
+                </div>
+                
+                <div class="card chart-card">
+                    <h3>Efficacia Mosse per Categoria</h3>
+                    <canvas id="moves-chart"></canvas>
+                </div>
+                
+                <div class="card chart-card">
+                    <h3>Distribuzione Categorie Mosse</h3>
+                    <canvas id="categories-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <h3>Riepilogo Prestazioni</h3>
+                <div class="move-analysis">
+                    <div class="analysis-item">
+                        <div class="analysis-label">Mosse Totali</div>
+                        <div class="analysis-value" id="total-moves">0</div>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-label">Efficacia Media</div>
+                        <div class="analysis-value" id="avg-effectiveness">0%</div>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-label">Potenza Media</div>
+                        <div class="analysis-value" id="avg-power">0</div>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-label">Dimensioni Attive</div>
+                        <div class="analysis-value" id="active-dimensions">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Managerial Playground &copy; 2023 | Uno spazio creativo per il tuo sviluppo manageriale</p>
+        </div>
+    </footer>
+
+    <div id="dimension-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-ruler-combined"></i> <span id="modal-dimension-title">Nuova Dimensione</span></h3>
+            <div class="form-group">
+                <label for="dimension-name">Nome Dimensione</label>
+                <input type="text" id="dimension-name" placeholder="Es. Leadership, Comunicazione, Strategic Planning">
+            </div>
+            <div class="form-group">
+                <label for="dimension-description">Descrizione</label>
+                <textarea id="dimension-description" rows="3" placeholder="Descrivi l'area di miglioramento manageriale..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="dimension-weight">Peso/Priorità (1-10)</label>
+                <div class="slider-container">
+                    <input type="range" id="dimension-weight" class="slider" min="1" max="10" value="5">
+                    <span id="weight-value" class="slider-value">5</span>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="save-dimension-btn" class="btn btn-primary">Salva Dimensione</button>
+                <button id="cancel-dimension-btn" class="btn btn-outline">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="metric-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-chart-bar"></i> <span id="modal-metric-title">Nuova Metrica</span></h3>
+            <div class="form-group">
+                <label for="metric-name">Nome Metrica</label>
+                <input type="text" id="metric-name" placeholder="Es. Riunioni efficaci, Feedback ricevuti">
+            </div>
+            <div class="form-group">
+                <label for="metric-target">Valore Target</label>
+                <input type="number" id="metric-target" placeholder="Valore desiderato" min="0" max="1000">
+            </div>
+            <div class="form-group">
+                <label for="metric-current">Valore Attuale</label>
+                <input type="number" id="metric-current" placeholder="Valore attuale" min="0" max="1000">
+            </div>
+            <div class="form-group">
+                <label for="metric-unit">Unità di Misura</label>
+                <input type="text" id="metric-unit" placeholder="Es. %, numero, punti">
+            </div>
+            <div class="actions">
+                <button id="save-metric-btn" class="btn btn-primary">Salva Metrica</button>
+                <button id="cancel-metric-btn" class="btn btn-outline">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="move-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-chess-knight"></i> <span id="modal-move-title">Nuova Mossa Manageriale</span></h3>
+            <div class="form-group">
+                <label for="move-name">Nome Mossa</label>
+                <input type="text" id="move-name" placeholder="Es. Lancio nuovo prodotto, Ristrutturazione team">
+            </div>
+            <div class="form-group">
+                <label for="move-description">Descrizione</label>
+                <textarea id="move-description" rows="3" placeholder="Descrivi la mossa manageriale..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="move-category">Categoria</label>
+                <div class="category-input-container">
+                    <input type="text" id="move-category-input" placeholder="Inventa una categoria (es. Marketing Creativo)">
+                    <button id="add-category-btn" class="btn btn-success btn-small">Aggiungi</button>
+                </div>
+                <div class="categories-list" id="categories-list">
+                    <!-- Categorie verranno aggiunte qui dinamicamente -->
+                </div>
+                <select id="move-category" style="display: none;">
+                    <!-- Le opzioni verranno aggiunte dinamicamente -->
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="move-problems">Problemi/Rischi Identificati</label>
+                <textarea id="move-problems" rows="2" placeholder="Descrivi i potenziali problemi o rischi..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="move-power">Potenza (1-10)</label>
+                <div class="slider-container">
+                    <input type="range" id="move-power" class="slider" min="1" max="10" value="5">
+                    <span id="power-value" class="slider-value">5</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="move-effectiveness">Efficacia (1-100%)</label>
+                <div class="slider-container">
+                    <input type="range" id="move-effectiveness" class="slider" min="1" max="100" value="50">
+                    <span id="effectiveness-value" class="slider-value">50%</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="move-goal">Obiettivo Finale</label>
+                <textarea id="move-goal" rows="2" placeholder="Descrivi l'obiettivo finale di questa mossa..."></textarea>
+            </div>
+            <div class="actions">
+                <button id="save-move-btn" class="btn btn-primary">Salva Mossa</button>
+                <button id="cancel-move-btn" class="btn btn-outline">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gantt-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-project-diagram"></i> <span id="modal-gantt-title">Pianificazione Attività</span></h3>
+            <div id="gantt-activities-container">
+                <!-- Le attività verranno aggiunte qui dinamicamente -->
+            </div>
+            <div class="form-group">
+                <label for="activity-name">Nuova Attività</label>
+                <input type="text" id="activity-name" placeholder="Nome attività">
+            </div>
+            <div class="form-group">
+                <label for="activity-duration">Durata (giorni)</label>
+                <input type="number" id="activity-duration" min="1" max="365" value="7">
+            </div>
+            <div class="actions">
+                <button id="add-activity-btn" class="btn btn-success">Aggiungi Attività</button>
+                <button id="close-gantt-btn" class="btn btn-outline">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        let dimensions = [
+            {
+                id: 1,
+                name: "Leadership",
+                description: "Capacità di guidare e motivare il team",
+                weight: 8,
+                metrics: [
+                    { id: 1, name: "Feedback positivi ricevuti", target: 20, current: 15, unit: "numero" },
+                    { id: 2, name: "Soddisfazione team", target: 90, current: 75, unit: "%" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Comunicazione",
+                description: "Efficacia nella trasmissione di informazioni",
+                weight: 7,
+                metrics: [
+                    { id: 1, name: "Riunioni efficienti", target: 15, current: 10, unit: "numero" },
+                    { id: 2, name: "Email chiare e concise", target: 95, current: 80, unit: "%" }
+                ]
+            }
+        ];
+
+        let moves = [
+            {
+                id: 1,
+                name: "Ristrutturazione Team Vendite",
+                description: "Riorganizzazione del team vendite per migliorare le performance",
+                category: "Risorse Umane",
+                problems: "Resistenza al cambiamento, possibile calo temporaneo vendite",
+                power: 8,
+                effectiveness: 75,
+                goal: "Aumento del 20% delle vendite entro 6 mesi",
+                activities: [
+                    { id: 1, name: "Analisi performance attuali", duration: 7 },
+                    { id: 2, name: "Definizione nuova struttura", duration: 10 },
+                    { id: 3, name: "Comunicazione al team", duration: 5 },
+                    { id: 4, name: "Formazione nuove procedure", duration: 14 }
+                ],
+                comparisonNotes: "Questa mossa è simile al 'Piano di riorganizzazione 2022', ma con più focus sul team vendite. Rispetto al 'Cambio software CRM', ha un impatto più diretto sulle persone."
+            },
+            {
+                id: 2,
+                name: "Lancio Nuovo Prodotto",
+                description: "Introduzione di un nuovo prodotto nel mercato",
+                category: "Marketing Innovativo",
+                problems: "Budget limitato, concorrenza aggressiva",
+                power: 9,
+                effectiveness: 85,
+                goal: "Acquisire il 5% di market share nel primo anno",
+                activities: [
+                    { id: 1, name: "Ricerca di mercato", duration: 21 },
+                    { id: 2, name: "Sviluppo prodotto", duration: 60 },
+                    { id: 3, name: "Campagna marketing", duration: 30 },
+                    { id: 4, name: "Lancio ufficiale", duration: 7 }
+                ],
+                comparisonNotes: "Simile al lancio del prodotto 'Alpha' ma con target di mercato più ampio. Maggiore potenziale di crescita rispetto alle mosse di ottimizzazione interna."
+            }
+        ];
+
+        let categories = ["Marketing Innovativo", "Risorse Umane", "Strategia Agile", "Finanza Creativa"];
+        let nextDimensionId = 3;
+        let nextMoveId = 3;
+        let currentDimensionId = null;
+        let currentMoveId = null;
+        let currentMetricId = null;
+        let selectedCategory = "";
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(targetId).classList.add('active');
+                    if (targetId === 'progress') {
+                        updateCharts();
+                        updateSummary();
+                    }
+                });
+            });
+
+            setupSliders();
+            renderCategories();
+            renderDimensions();
+            renderMoves();
+            
+            document.getElementById('add-dimension-btn').addEventListener('click', () => openDimensionModal());
+            document.getElementById('add-move-btn').addEventListener('click', () => openMoveModal());
+            document.getElementById('add-category-btn').addEventListener('click', addCategory);
+            
+            document.getElementById('cancel-dimension-btn').addEventListener('click', () => closeModal('dimension-modal'));
+            document.getElementById('save-dimension-btn').addEventListener('click', saveDimension);
+            
+            document.getElementById('cancel-metric-btn').addEventListener('click', () => closeModal('metric-modal'));
+            document.getElementById('save-metric-btn').addEventListener('click', saveMetric);
+            
+            document.getElementById('cancel-move-btn').addEventListener('click', () => closeModal('move-modal'));
+            document.getElementById('save-move-btn').addEventListener('click', saveMove);
+            
+            document.getElementById('close-gantt-btn').addEventListener('click', () => closeModal('gantt-modal'));
+            document.getElementById('add-activity-btn').addEventListener('click', addActivity);
+            
+            updateCharts();
+            updateSummary();
+        });
+
+        function renderDimensions() {
+            const container = document.getElementById('dimensions-container');
+            container.innerHTML = '';
+            
+            dimensions.forEach(dimension => {
+                const progress = calculateDimensionProgress(dimension);
+                const dimensionElement = document.createElement('div');
+                dimensionElement.className = 'card dimension-card';
+                dimensionElement.innerHTML = `
+                    <div class="dimension-header">
+                        <div class="dimension-title">${dimension.name}</div>
+                        <div class="actions">
+                            <button class="btn btn-success btn-small" onclick="addMetric(${dimension.id})">
+                                <i class="fas fa-plus"></i> Metrica
+                            </button>
+                            <button class="btn btn-warning btn-small" onclick="editDimension(${dimension.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="deleteDimension(${dimension.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p>${dimension.description}</p>
+                    <div class="slider-container mt-2">
+                        <span>Priorità: </span>
+                        <input type="range" class="slider" min="1" max="10" value="${dimension.weight}" disabled>
+                        <span class="slider-value">${dimension.weight}/10</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                    <div class="progress-text">Progresso: ${progress.toFixed(1)}%</div>
+                    
+                    <h4 class="mt-3">Metriche:</h4>
+                    <div id="metrics-${dimension.id}">
+                        ${renderMetrics(dimension.id)}
+                    </div>
+                `;
+                container.appendChild(dimensionElement);
+            });
+        }
+
+        function renderMetrics(dimensionId) {
+            const dimension = dimensions.find(d => d.id === dimensionId);
+            if (!dimension || !dimension.metrics.length) {
+                return '<p class="text-muted">Nessuna metrica ancora definita. Aggiungine una!</p>';
+            }
+            
+            let metricsHTML = '';
+            dimension.metrics.forEach(metric => {
+                const progress = metric.target > 0 ? (metric.current / metric.target) * 100 : 0;
+                metricsHTML += `
+                    <div class="metric-item">
+                        <div class="metric-info">
+                            <div class="metric-name">${metric.name}</div>
+                            <div class="metric-value">${metric.current} / ${metric.target} ${metric.unit}</div>
+                        </div>
+                        <div class="actions">
+                            <button class="btn btn-warning btn-small" onclick="editMetric(${dimensionId}, ${metric.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="deleteMetric(${dimensionId}, ${metric.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            return metricsHTML;
+        }
+
+        function calculateDimensionProgress(dimension) {
+            if (!dimension.metrics.length) return 0;
+            let totalProgress = 0;
+            dimension.metrics.forEach(metric => {
+                if (metric.target > 0) {
+                    totalProgress += (metric.current / metric.target) * 100;
+                }
+            });
+            return totalProgress / dimension.metrics.length;
+        }
+
+        function renderMoves() {
+            const container = document.getElementById('moves-container');
+            container.innerHTML = '';
+            
+            moves.forEach(move => {
+                const moveElement = document.createElement('div');
+                moveElement.className = 'card move-card';
+                moveElement.innerHTML = `
+                    <div class="move-header">
+                        <div class="move-title">${move.name}</div>
+                        <div class="actions">
+                            <span class="category-tag">${move.category}</span>
+                            <button class="btn btn-warning btn-small" onclick="editMove(${move.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="deleteMove(${move.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p>${move.description}</p>
+                    
+                    <div class="move-analysis">
+                        <div class="analysis-item">
+                            <div class="analysis-label">Potenza</div>
+                            <div class="analysis-value">${move.power}/10</div>
+                        </div>
+                        <div class="analysis-item">
+                            <div class="analysis-label">Efficacia</div>
+                            <div class="analysis-value">${move.effectiveness}%</div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-3">Problemi/Rischi:</h4>
+                    <p>${move.problems}</p>
+                    
+                    <h4 class="mt-3">Obiettivo Finale:</h4>
+                    <p>${move.goal}</p>
+                    
+                    <div class="comparison-container">
+                        <h3><i class="fas fa-balance-scale"></i> Confronto con altre mosse</h3>
+                        <textarea class="comparison-textarea" id="comparison-${move.id}" placeholder="Scrivi qui il confronto con altre mosse, analisi comparative, punti di forza e debolezze rispetto ad altre strategie...">${move.comparisonNotes || ''}</textarea>
+                        <button class="btn btn-primary mt-3" onclick="saveComparison(${move.id})">
+                            <i class="fas fa-save"></i> Salva Confronto
+                        </button>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <button class="btn btn-primary btn-small" onclick="openGanttModal(${move.id})">
+                            <i class="fas fa-project-diagram"></i> Visualizza Gantt
+                        </button>
+                    </div>
+                `;
+                container.appendChild(moveElement);
+            });
+        }
+
+        function renderCategories() {
+            const categoriesList = document.getElementById('categories-list');
+            const categorySelect = document.getElementById('move-category');
+            
+            categoriesList.innerHTML = '';
+            categorySelect.innerHTML = '';
+            
+            categories.forEach(category => {
+                const categoryElement = document.createElement('span');
+                categoryElement.className = 'category-tag';
+                categoryElement.textContent = category;
+                categoryElement.addEventListener('click', function() {
+                    selectCategory(category);
+                });
+                categoriesList.appendChild(categoryElement);
+                
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categorySelect.appendChild(option);
+            });
+        }
+
+        function addCategory() {
+            const categoryInput = document.getElementById('move-category-input');
+            const categoryName = categoryInput.value.trim();
+            
+            if (!categoryName) {
+                showNotification('Inserisci un nome per la categoria', 'warning');
+                return;
+            }
+            
+            if (!categories.includes(categoryName)) {
+                categories.push(categoryName);
+                renderCategories();
+                selectCategory(categoryName);
+                categoryInput.value = '';
+                showNotification(`Categoria "${categoryName}" creata!`, 'success');
+            } else {
+                showNotification('Questa categoria esiste già', 'warning');
+            }
+        }
+
+        function selectCategory(categoryName) {
+            selectedCategory = categoryName;
+            document.querySelectorAll('#categories-list .category-tag').forEach(tag => {
+                if (tag.textContent === categoryName) {
+                    tag.style.backgroundColor = 'var(--primary-color)';
+                    tag.style.color = 'white';
+                } else {
+                    tag.style.backgroundColor = 'var(--accent-color)';
+                    tag.style.color = 'var(--dark-color)';
+                }
+            });
+            document.getElementById('move-category').value = categoryName;
+        }
+
+        function openDimensionModal(dimensionId = null) {
+            currentDimensionId = dimensionId;
+            const modal = document.getElementById('dimension-modal');
+            const title = document.getElementById('modal-dimension-title');
+            
+            if (dimensionId) {
+                title.textContent = 'Modifica Dimensione';
+                const dimension = dimensions.find(d => d.id === dimensionId);
+                document.getElementById('dimension-name').value = dimension.name;
+                document.getElementById('dimension-description').value = dimension.description;
+                document.getElementById('dimension-weight').value = dimension.weight;
+                document.getElementById('weight-value').textContent = dimension.weight;
+            } else {
+                title.textContent = 'Nuova Dimensione';
+                document.getElementById('dimension-name').value = '';
+                document.getElementById('dimension-description').value = '';
+                document.getElementById('dimension-weight').value = 5;
+                document.getElementById('weight-value').textContent = 5;
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function openMetricModal(dimensionId, metricId = null) {
+            currentDimensionId = dimensionId;
+            currentMetricId = metricId;
+            const modal = document.getElementById('metric-modal');
+            const title = document.getElementById('modal-metric-title');
+            
+            if (metricId) {
+                title.textContent = 'Modifica Metrica';
+                const dimension = dimensions.find(d => d.id === dimensionId);
+                const metric = dimension.metrics.find(m => m.id === metricId);
+                document.getElementById('metric-name').value = metric.name;
+                document.getElementById('metric-target').value = metric.target;
+                document.getElementById('metric-current').value = metric.current;
+                document.getElementById('metric-unit').value = metric.unit;
+            } else {
+                title.textContent = 'Nuova Metrica';
+                document.getElementById('metric-name').value = '';
+                document.getElementById('metric-target').value = '';
+                document.getElementById('metric-current').value = '';
+                document.getElementById('metric-unit').value = '';
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function openMoveModal(moveId = null) {
+            currentMoveId = moveId;
+            const modal = document.getElementById('move-modal');
+            const title = document.getElementById('modal-move-title');
+            
+            selectedCategory = '';
+            document.querySelectorAll('#categories-list .category-tag').forEach(tag => {
+                tag.style.backgroundColor = 'var(--accent-color)';
+                tag.style.color = 'var(--dark-color)';
+            });
+            
+            if (moveId) {
+                title.textContent = 'Modifica Mossa';
+                const move = moves.find(m => m.id === moveId);
+                document.getElementById('move-name').value = move.name;
+                document.getElementById('move-description').value = move.description;
+                document.getElementById('move-category-input').value = '';
+                selectCategory(move.category);
+                document.getElementById('move-problems').value = move.problems;
+                document.getElementById('move-power').value = move.power;
+                document.getElementById('power-value').textContent = move.power;
+                document.getElementById('move-effectiveness').value = move.effectiveness;
+                document.getElementById('effectiveness-value').textContent = move.effectiveness + '%';
+                document.getElementById('move-goal').value = move.goal;
+            } else {
+                title.textContent = 'Nuova Mossa';
+                document.getElementById('move-name').value = '';
+                document.getElementById('move-description').value = '';
+                document.getElementById('move-category-input').value = '';
+                document.getElementById('move-problems').value = '';
+                document.getElementById('move-power').value = 5;
+                document.getElementById('power-value').textContent = 5;
+                document.getElementById('move-effectiveness').value = 50;
+                document.getElementById('effectiveness-value').textContent = '50%';
+                document.getElementById('move-goal').value = '';
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function openGanttModal(moveId) {
+            currentMoveId = moveId;
+            const modal = document.getElementById('gantt-modal');
+            const title = document.getElementById('modal-gantt-title');
+            const move = moves.find(m => m.id === moveId);
+            
+            title.textContent = `Pianificazione: ${move.name}`;
+            
+            renderGanttActivities(moveId);
+            modal.style.display = 'flex';
+        }
+
+        function renderGanttActivities(moveId) {
+            const container = document.getElementById('gantt-activities-container');
+            const move = moves.find(m => m.id === moveId);
+            
+            if (!move.activities || !move.activities.length) {
+                container.innerHTML = '<p class="text-muted">Nessuna attività pianificata. Aggiungine una!</p>';
+                return;
+            }
+            
+            let totalDuration = 0;
+            move.activities.forEach(activity => {
+                totalDuration += activity.duration;
+            });
+            
+            let activitiesHTML = '<div class="gantt-chart">';
+            move.activities.forEach(activity => {
+                const width = (activity.duration / totalDuration) * 100;
+                activitiesHTML += `
+                    <div class="gantt-row">
+                        <div class="gantt-label">${activity.name}</div>
+                        <div class="gantt-bar-container">
+                            <div class="gantt-bar" style="width: ${width}%"></div>
+                        </div>
+                        <span style="margin-left: 10px; font-weight: 600;">${activity.duration} giorni</span>
+                        <button class="btn btn-danger btn-small ml-2" onclick="deleteActivity(${moveId}, ${activity.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            activitiesHTML += '</div>';
+            container.innerHTML = activitiesHTML;
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function saveDimension() {
+            const name = document.getElementById('dimension-name').value;
+            const description = document.getElementById('dimension-description').value;
+            const weight = parseInt(document.getElementById('dimension-weight').value);
+            
+            if (!name.trim()) {
+                showNotification('Inserisci un nome per la dimensione', 'warning');
+                return;
+            }
+            
+            if (currentDimensionId) {
+                const dimension = dimensions.find(d => d.id === currentDimensionId);
+                dimension.name = name;
+                dimension.description = description;
+                dimension.weight = weight;
+                showNotification('Dimensione aggiornata con successo!', 'success');
+            } else {
+                dimensions.push({
+                    id: nextDimensionId++,
+                    name,
+                    description,
+                    weight,
+                    metrics: []
+                });
+                showNotification('Dimensione creata con successo!', 'success');
+            }
+            
+            closeModal('dimension-modal');
+            renderDimensions();
+            updateCharts();
+            updateSummary();
+        }
+
+        function saveMetric() {
+            const name = document.getElementById('metric-name').value;
+            const target = parseInt(document.getElementById('metric-target').value);
+            const current = parseInt(document.getElementById('metric-current').value);
+            const unit = document.getElementById('metric-unit').value;
+            
+            if (!name.trim() || isNaN(target) || isNaN(current)) {
+                showNotification('Compila tutti i campi correttamente', 'warning');
+                return;
+            }
+            
+            const dimension = dimensions.find(d => d.id === currentDimensionId);
+            
+            if (currentMetricId) {
+                const metric = dimension.metrics.find(m => m.id === currentMetricId);
+                metric.name = name;
+                metric.target = target;
+                metric.current = current;
+                metric.unit = unit;
+                showNotification('Metrica aggiornata con successo!', 'success');
+            } else {
+                const metricId = dimension.metrics.length > 0 ? 
+                    Math.max(...dimension.metrics.map(m => m.id)) + 1 : 1;
+                
+                dimension.metrics.push({
+                    id: metricId,
+                    name,
+                    target,
+                    current,
+                    unit
+                });
+                showNotification('Metrica creata con successo!', 'success');
+            }
+            
+            closeModal('metric-modal');
+            renderDimensions();
+            updateCharts();
+        }
+
+        function saveMove() {
+            const name = document.getElementById('move-name').value;
+            const description = document.getElementById('move-description').value;
+            const category = document.getElementById('move-category').value;
+            const problems = document.getElementById('move-problems').value;
+            const power = parseInt(document.getElementById('move-power').value);
+            const effectiveness = parseInt(document.getElementById('move-effectiveness').value);
+            const goal = document.getElementById('move-goal').value;
+            
+            if (!name.trim() || !description.trim()) {
+                showNotification('Inserisci nome e descrizione della mossa', 'warning');
+                return;
+            }
+            
+            if (!category) {
+                showNotification('Seleziona o crea una categoria', 'warning');
+                return;
+            }
+            
+            if (currentMoveId) {
+                const move = moves.find(m => m.id === currentMoveId);
+                move.name = name;
+                move.description = description;
+                move.category = category;
+                move.problems = problems;
+                move.power = power;
+                move.effectiveness = effectiveness;
+                move.goal = goal;
+                showNotification('Mossa aggiornata con successo!', 'success');
+            } else {
+                moves.push({
+                    id: nextMoveId++,
+                    name,
+                    description,
+                    category,
+                    problems,
+                    power,
+                    effectiveness,
+                    goal,
+                    activities: [],
+                    comparisonNotes: ''
+                });
+                showNotification('Mossa creata con successo!', 'success');
+            }
+            
+            closeModal('move-modal');
+            renderMoves();
+            updateCharts();
+            updateSummary();
+        }
+
+        function saveComparison(moveId) {
+            const comparisonText = document.getElementById(`comparison-${moveId}`).value;
+            const move = moves.find(m => m.id === moveId);
+            move.comparisonNotes = comparisonText;
+            showNotification('Confronto salvato con successo!', 'success');
+        }
+
+        function addActivity() {
+            const name = document.getElementById('activity-name').value;
+            const duration = parseInt(document.getElementById('activity-duration').value);
+            
+            if (!name.trim() || isNaN(duration) || duration <= 0) {
+                showNotification('Inserisci un nome valido e una durata positiva', 'warning');
+                return;
+            }
+            
+            const move = moves.find(m => m.id === currentMoveId);
+            const activityId = move.activities.length > 0 ? 
+                Math.max(...move.activities.map(a => a.id)) + 1 : 1;
+            
+            move.activities.push({
+                id: activityId,
+                name,
+                duration
+            });
+            
+            document.getElementById('activity-name').value = '';
+            document.getElementById('activity-duration').value = 7;
+            
+            renderGanttActivities(currentMoveId);
+            showNotification('Attività aggiunta con successo!', 'success');
+        }
+
+        function deleteDimension(id) {
+            if (confirm('Sei sicuro di voler eliminare questa dimensione?')) {
+                dimensions = dimensions.filter(d => d.id !== id);
+                renderDimensions();
+                updateCharts();
+                updateSummary();
+                showNotification('Dimensione eliminata', 'info');
+            }
+        }
+
+        function deleteMetric(dimensionId, metricId) {
+            const dimension = dimensions.find(d => d.id === dimensionId);
+            dimension.metrics = dimension.metrics.filter(m => m.id !== metricId);
+            renderDimensions();
+            updateCharts();
+            showNotification('Metrica eliminata', 'info');
+        }
+
+        function deleteMove(id) {
+            if (confirm('Sei sicuro di voler eliminare questa mossa?')) {
+                moves = moves.filter(m => m.id !== id);
+                renderMoves();
+                updateCharts();
+                updateSummary();
+                showNotification('Mossa eliminata', 'info');
+            }
+        }
+
+        function deleteActivity(moveId, activityId) {
+            const move = moves.find(m => m.id === moveId);
+            move.activities = move.activities.filter(a => a.id !== activityId);
+            renderGanttActivities(moveId);
+            showNotification('Attività eliminata', 'info');
+        }
+
+        function addMetric(dimensionId) {
+            openMetricModal(dimensionId);
+        }
+
+        function editDimension(id) {
+            openDimensionModal(id);
+        }
+
+        function editMetric(dimensionId, metricId) {
+            openMetricModal(dimensionId, metricId);
+        }
+
+        function editMove(id) {
+            openMoveModal(id);
+        }
+
+        function setupSliders() {
+            const weightSlider = document.getElementById('dimension-weight');
+            const weightValue = document.getElementById('weight-value');
+            if (weightSlider) {
+                weightSlider.addEventListener('input', function() {
+                    weightValue.textContent = this.value;
+                });
+            }
+            
+            const powerSlider = document.getElementById('move-power');
+            const powerValue = document.getElementById('power-value');
+            if (powerSlider) {
+                powerSlider.addEventListener('input', function() {
+                    powerValue.textContent = this.value;
+                });
+            }
+            
+            const effectivenessSlider = document.getElementById('move-effectiveness');
+            const effectivenessValue = document.getElementById('effectiveness-value');
+            if (effectivenessSlider) {
+                effectivenessSlider.addEventListener('input', function() {
+                    effectivenessValue.textContent = this.value + '%';
+                });
+            }
+        }
+
+        function updateCharts() {
+            const dimensionsCtx = document.getElementById('dimensions-chart').getContext('2d');
+            const dimensionNames = dimensions.map(d => d.name);
+            const dimensionProgress = dimensions.map(d => calculateDimensionProgress(d));
+            
+            if (window.dimensionsChart) {
+                window.dimensionsChart.destroy();
+            }
+            
+            window.dimensionsChart = new Chart(dimensionsCtx, {
+                type: 'bar',
+                data: {
+                    labels: dimensionNames,
+                    datasets: [{
+                        label: 'Progresso (%)',
+                        data: dimensionProgress,
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.8)',
+                            'rgba(255, 142, 83, 0.8)',
+                            'rgba(255, 209, 102, 0.8)',
+                            'rgba(6, 214, 160, 0.8)',
+                            'rgba(239, 71, 111, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(255, 107, 53)',
+                            'rgb(255, 142, 83)',
+                            'rgb(255, 209, 102)',
+                            'rgb(6, 214, 160)',
+                            'rgb(239, 71, 111)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            
+            const movesCtx = document.getElementById('moves-chart').getContext('2d');
+            const uniqueCategories = [...new Set(moves.map(move => move.category))];
+            const avgEffectiveness = uniqueCategories.map(category => {
+                const categoryMoves = moves.filter(m => m.category === category);
+                if (categoryMoves.length === 0) return 0;
+                const sum = categoryMoves.reduce((total, move) => total + move.effectiveness, 0);
+                return sum / categoryMoves.length;
+            });
+            
+            if (window.movesChart) {
+                window.movesChart.destroy();
+            }
+            
+            window.movesChart = new Chart(movesCtx, {
+                type: 'line',
+                data: {
+                    labels: uniqueCategories,
+                    datasets: [{
+                        label: 'Efficacia Media (%)',
+                        data: avgEffectiveness,
+                        borderColor: 'rgb(255, 107, 53)',
+                        backgroundColor: 'rgba(255, 107, 53, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            
+            const categoriesCtx = document.getElementById('categories-chart').getContext('2d');
+            const categoryCounts = uniqueCategories.map(category => {
+                return moves.filter(m => m.category === category).length;
+            });
+            
+            if (window.categoriesChart) {
+                window.categoriesChart.destroy();
+            }
+            
+            window.categoriesChart = new Chart(categoriesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: uniqueCategories,
+                    datasets: [{
+                        data: categoryCounts,
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.8)',
+                            'rgba(255, 142, 83, 0.8)',
+                            'rgba(255, 209, 102, 0.8)',
+                            'rgba(6, 214, 160, 0.8)',
+                            'rgba(239, 71, 111, 0.8)',
+                            'rgba(141, 153, 174, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(255, 107, 53)',
+                            'rgb(255, 142, 83)',
+                            'rgb(255, 209, 102)',
+                            'rgb(6, 214, 160)',
+                            'rgb(239, 71, 111)',
+                            'rgb(141, 153, 174)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateSummary() {
+            document.getElementById('total-moves').textContent = moves.length;
+            
+            if (moves.length > 0) {
+                const avgEffectiveness = moves.reduce((total, move) => total + move.effectiveness, 0) / moves.length;
+                document.getElementById('avg-effectiveness').textContent = avgEffectiveness.toFixed(1) + '%';
+                
+                const avgPower = moves.reduce((total, move) => total + move.power, 0) / moves.length;
+                document.getElementById('avg-power').textContent = avgPower.toFixed(1);
+            } else {
+                document.getElementById('avg-effectiveness').textContent = '0%';
+                document.getElementById('avg-power').textContent = '0';
+            }
+            
+            document.getElementById('active-dimensions').textContent = dimensions.length;
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            
+            if (type === 'success') {
+                notification.style.background = 'var(--success-color)';
+            } else if (type === 'warning') {
+                notification.style.background = 'var(--warning-color)';
+                notification.style.color = 'var(--dark-color)';
+            } else if (type === 'danger') {
+                notification.style.background = 'var(--danger-color)';
+            } else {
+                notification.style.background = 'var(--primary-color)';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
